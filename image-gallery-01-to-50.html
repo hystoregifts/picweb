@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Gallery</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #fff; }
+    body { padding: 8px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <main class="gallery" id="gallery"></main>
+  <script>
+    const gallery = document.getElementById('gallery');
+
+    // Loads 01.png, 02.png ... 50.png from the same folder as this HTML file.
+    for (let number = 1; number <= 50; number++) {
+      const filename = String(number).padStart(2, '0') + '.png';
+      const image = document.createElement('img');
+      image.src = './' + filename;
+      image.alt = '';
+      image.loading = 'lazy';
+      image.onerror = () => image.remove();
+      gallery.appendChild(image);
+    }
+  </script>
+</body>
+</html>
